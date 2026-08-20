@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apex Studio | Shoot. Edit. Grow.</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080808;
+    color:white;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(8,8,8,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #222;
+}
+
+.navbar{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#8cff00;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    color:#8cff00;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 80% 30%,#263500 0%,transparent 30%),
+    radial-gradient(circle at 20% 80%,#171717 0%,transparent 40%),
+    #080808;
+}
+
+.hero-content{
+    padding-top:70px;
+    max-width:800px;
+}
+
+.small-title{
+    color:#8cff00;
+    font-size:14px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(55px,12vw,120px);
+    line-height:.9;
+    letter-spacing:-5px;
+    text-transform:uppercase;
+}
+
+.hero h1 span{
+    color:#8cff00;
+}
+
+.hero p{
+    margin-top:30px;
+    color:#aaa;
+    max-width:550px;
+    font-size:18px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+    display:inline-block;
+}
+
+.btn-primary{
+    background:#8cff00;
+    color:#000;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px #8cff0044;
+}
+
+.btn-outline{
+    border:1px solid #444;
+}
+
+.btn-outline:hover{
+    border-color:#8cff00;
+    color:#8cff00;
+}
+
+/* SECTIONS */
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.section-subtitle{
+    color:#888;
+    margin-bottom:50px;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.service{
+    padding:35px;
+    background:#111;
+    border:1px solid #222;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.service:hover{
+    transform:translateY(-7px);
+    border-color:#8cff00;
+}
+
+.service-number{
+    color:#8cff00;
+    font-size:14px;
+}
+
+.service h3{
+    margin:15px 0 10px;
+    font-size:25px;
+}
+
+.service p{
+    color:#888;
+}
+
+/* ABOUT */
+
+.about{
+    background:#101010;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-text p{
+    color:#aaa;
+    margin-top:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.stat{
+    padding:30px;
+    background:#171717;
+    border-radius:18px;
+}
+
+.stat h3{
+    color:#8cff00;
+    font-size:35px;
+}
+
+/* PACKAGES */
+
+.packages{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.package{
+    background:#111;
+    border:1px solid #252525;
+    padding:30px;
+    border-radius:20px;
+}
+
+.package.featured{
+    border:1px solid #8cff00;
+    transform:scale(1.03);
+}
+
+.package h3{
+    font-size:22px;
+}
+
+.price{
+    font-size:35px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.package ul{
+    list-style:none;
+    color:#aaa;
+    margin-bottom:25px;
+}
+
+.package li{
+    margin:10px 0;
+}
+
+.package li::before{
+    content:"✓ ";
+    color:#8cff00;
+}
+
+/* PORTFOLIO */
+
+.portfolio{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.work{
+    height:300px;
+    background:linear-gradient(135deg,#191919,#303030);
+    border-radius:18px;
+    display:flex;
+    align-items:end;
+    padding:20px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.work:hover{
+    transform:scale(1.02);
+}
+
+.work h3{
+    font-size:22px;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+    background:#8cff00;
+    color:#000;
+    border-radius:25px;
+    padding:70px 20px;
+}
+
+.cta h2{
+    font-size:50px;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.cta .btn{
+    background:#000;
+    color:white;
+}
+
+/* FOOTER */
+
+footer{
+    padding:50px 0;
+    border-top:1px solid #222;
+    color:#777;
+}
+
+.footer-flex{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.social{
+    color:#8cff00;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:58px;
+        letter-spacing:-3px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    section{
+        padding:75px 0;
+    }
+
+    .section-title{
+        font-size:38px;
+    }
+
+    .services,
+    .about-grid,
+    .packages,
+    .portfolio{
+        grid-template-columns:1fr;
+    }
+
+    .package.featured{
+        transform:none;
+    }
+
+    .work{
+        height:240px;
+    }
+
+    .cta h2{
+        font-size:40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container navbar">
+
+<div class="logo">APEX<span>.</span></div>
+
+<div class="nav-links">
+<a href="#services">Services</a>
+<a href="#work">Work</a>
+<a href="#packages">Packages</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="small-title">A Creative Studio</div>
+
+<h1>
+Shoot.<br>
+Edit.<br>
+<span>Grow.</span>
+</h1>
+
+<p>
+We create high-quality visual content that helps brands
+stand out, connect with their audience and grow online.
+</p>
+
+<div class="buttons">
+
+<a class="btn btn-primary" href="#contact">
+Work With Us →
+</a>
+
+<a class="btn btn-outline" href="#work">
+View Our Work
+</a>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container">
+
+<div class="small-title">What We Do</div>
+
+<h2 class="section-title">Our Services</h2>
+
+<p class="section-subtitle">
+Everything your brand needs to look better online.
+</p>
+
+<div class="services">
+
+<div class="service">
+<div class="service-number">01</div>
+<h3>Professional Shooting</h3>
+<p>
+Creative product, fashion, commercial and social media
+shoots designed for modern brands.
+</p>
+</div>
+
+<div class="service">
+<div class="service-number">02</div>
+<h3>Video Editing</h3>
+<p>
+High-quality reels, advertisements and cinematic edits
+built to capture attention.
+</p>
+</div>
+
+<div class="service">
+<div class="service-number">03</div>
+<h3>Account Management</h3>
+<p>
+Content planning, posting and social media management
+to keep your brand consistent.
+</p>
+</div>
+
+<div class="service">
+<div class="service-number">04</div>
+<h3>Brand Advertising</h3>
+<p>
+Creative advertisements and campaigns designed to
+showcase your products and services.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container about-grid">
+
+<div class="about-text">
+
+<div class="small-title">About Apex</div>
+
+<h2 class="section-title">
+We turn ideas into content.
+</h2>
+
+<p>
+Apex Studio is a creative production studio focused on
+shooting, editing and social media content.
+</p>
+
+<p>
+Our goal is simple — help businesses create content that
+looks professional and gets noticed.
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>4+</h3>
+<p>Creative Services</p>
+</div>
+
+<div class="stat">
+<h3>100%</h3>
+<p>Creative Focus</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Ideas & Creativity</p>
+</div>
+
+<div class="stat">
+<h3>∞</h3>
+<p>Possibilities</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- WORK -->
+
+<section id="work">
+
+<div class="container">
+
+<div class="small-title">Portfolio</div>
+
+<h2 class="section-title">Selected Work</h2>
+
+<p class="section-subtitle">
+A preview of what we create.
+</p>
+
+<div class="portfolio">
+
+<div class="work">
+<h3>Fashion Campaign</h3>
+</div>
+
+<div class="work">
+<h3>Product Advertisement</h3>
+</div>
+
+<div class="work">
+<h3>Social Media Reels</h3>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- PACKAGES -->
+
+<section id="packages">
+
+<div class="container">
+
+<div class="small-title">Choose Your Plan</div>
+
+<h2 class="section-title">Packages</h2>
+
+<p class="section-subtitle">
+Flexible packages for growing brands.
+</p>
+
+<div class="packages">
+
+<div class="package">
+
+<h3>Launch</h3>
+
+<div class="price">₹2,500</div>
+
+<ul>
+<li>4 Edited Reels</li>
+<li>2 Posts</li>
+<li>Basic Account Management</li>
+<li>Content Support
